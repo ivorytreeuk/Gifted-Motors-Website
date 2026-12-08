@@ -32,14 +32,19 @@ const SITE = {
   airtelName: ''
 };
 
-// The cars. "rate" is the price per day in Kwacha. Leave it empty ('') to show "Ask for the rate".
+// The cars. "available" true shows it for booking; false lists it as "Not currently available". "rate" is the price per day in Kwacha. Leave it empty ('') to show "Ask for the rate".
 // "photo" is the picture file inside the img folder. Replace the file (same name) with a real photo to update it.
 const FLEET = [
-  { id: 'prado',   name: 'Toyota Land Cruiser Prado', kind: 'SUV',          seats: '7 seats', note: 'Comfortable and strong on any road. Ideal for families and long trips.', rate: '', photo: 'img/prado.jpg' },
-  { id: 'hilux',   name: 'Toyota Hilux',              kind: 'Pick-up',      seats: '5 seats', note: 'Double-cab pick-up built for rough roads and heavy loads.',            rate: '', photo: 'img/hilux.jpg' },
-  { id: 'alphard', name: 'Toyota Alphard / Vellfire', kind: 'Luxury van',   seats: '7 seats', note: 'Smooth, spacious and stylish. Great for airport pick-ups and events.',  rate: '', photo: 'img/alphard.jpg' },
-  { id: 'fit',     name: 'Honda Fit',                 kind: 'Compact car',  seats: '5 seats', note: 'Easy to drive, easy to park and light on fuel. Perfect for the city.',   rate: '', photo: 'img/fit-silver.jpg' },
-  { id: 'hiace',   name: 'Toyota Hiace van',          kind: 'Minibus',      seats: 'Group travel', note: 'Room for the whole group and the luggage.',                         rate: '', photo: '' }
+  // Cars that are with us now. "plate" is the number plate, exactly as it is on the staff portal.
+  // Photos marked TEMPORARY are stand-ins until a real photo of that exact car is added (same file name).
+  { id: 'fit-bsd',  plate: 'BSD 9562 ZM', available: true, name: 'Honda Fit',                 kind: 'Compact car', seats: '5 seats',      note: 'Easy to drive, easy to park and light on fuel. Perfect for the city.',  rate: '', photo: 'img/fit-silver.jpg' },
+  { id: 'fit-cal',  plate: 'CAL 3159 ZM', available: true, name: 'Honda Fit',                 kind: 'Compact car', seats: '5 seats',      note: 'Easy to drive, easy to park and light on fuel. Perfect for the city.',  rate: '', photo: 'img/fit-blue.jpg' },
+  { id: 'fit-aig',  plate: 'AIG 8028 ZM', available: true, name: 'Honda Fit',                 kind: 'Compact car', seats: '5 seats',      note: 'Easy to drive, easy to park and light on fuel. Perfect for the city.',  rate: '', photo: 'img/fit-black-livery.jpg' },
+  { id: 'alphard',  plate: 'CAJ 1019 ZM', available: true, name: 'Toyota Alphard / Vellfire', kind: 'Luxury van',  seats: '7 seats',      note: 'Smooth, spacious and stylish. Great for airport pick-ups and events.',  rate: '', photo: 'img/alphard.jpg' },
+  { id: 'hiace',    plate: 'CAF 4064 ZM', available: true, name: 'Toyota Hiace van',          kind: 'Minibus',     seats: 'Group travel', note: 'Room for the whole group and the luggage.',                             rate: '', photo: '' },
+  { id: 'hilux',    plate: 'CAN 3888 ZM', available: true, name: 'Toyota Hilux',              kind: 'Pick-up',     seats: '5 seats',      note: 'Double-cab pick-up built for rough roads and heavy loads.',             rate: '', photo: 'img/hilux.jpg' },
+  // Not with us at the moment. Set available: true and add a plate when it is back.
+  { id: 'prado',    plate: '',            available: false, name: 'Toyota Land Cruiser Prado', kind: 'SUV',         seats: '7 seats',      note: 'Comfortable and strong on any road. Ideal for families and long trips.', rate: '', photo: 'img/prado.jpg' }
 ];
 
 // Deals shown on the website. Add, remove or edit lines. Leave the list empty ([]) to hide the section.

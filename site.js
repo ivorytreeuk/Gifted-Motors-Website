@@ -37,16 +37,19 @@ function chrome() {
   b.addEventListener('click', () => { const o = nav.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
 }
 
+const carLabel = (c) => c.name + (c.plate ? ' · ' + c.plate : '');
 function put(id, html) { const el = $(id); if (el) el.innerHTML = html; }
 
 function build() {
   const lim = $('fleet') && $('fleet').dataset.limit ? +$('fleet').dataset.limit : FLEET.length;
-  put('fleet', FLEET.slice(0, lim).map((c) => `<article class="card car">
-      <div class="ph ${c.photo ? '' : 'none'}">${c.photo ? `<img src="${esc(c.photo)}" alt="${esc(c.name)}" loading="lazy">` : '<span>Photo coming soon</span>'}</div>
-      <div class="car-b"><span class="chip">${esc(c.kind)}</span><h3>${esc(c.name)}</h3>
+  const card = (c) => `<article class="card car${c.available ? '' : ' off'}">
+      <div class="ph ${c.photo ? '' : 'none'}">${c.photo ? `<img src="${esc(c.photo)}" alt="${esc(c.name)}" loading="lazy">` : '<span>Photo coming soon</span>'}${c.available ? '' : '<span class="offtag">Not currently available</span>'}</div>
+      <div class="car-b"><span class="chip">${esc(c.kind)}</span><h3>${esc(c.name)}</h3>${c.plate ? `<div class="plate">${esc(c.plate)}</div>` : ''}
         <p>${esc(c.note)}</p>
         <div class="meta"><span>${esc(c.seats)}</span><b>${c.rate ? 'K' + esc(c.rate) + ' per day' : 'Ask for the rate'}</b></div>
-        <a class="btn full" href="book.html?car=${encodeURIComponent(c.name)}">Book this car</a></div></article>`).join(''));
+        ${c.available ? `<a class="btn full" href="book.html?car=${encodeURIComponent(c.id)}">Book this car</a>` : `<a class="btn full offbtn" href="contact.html">Not available now. Ask us</a>`}</div></article>`;
+  const here = FLEET.filter((c) => c.available), away = FLEET.filter((c) => !c.available);
+  put('fleet', here.slice(0, lim).map(card).join('') + (lim < FLEET.length || !away.length ? '' : '<h3 class="offhead">Not currently available</h3>' + away.map(card).join('')));
   put('sold', SOLD.map((s) => `<figure class="soldcard"><div class="soldph"><img src="${esc(s.photo)}" alt="${esc(s.name)} sold by Gifted Motors" loading="lazy">${s.baked ? '' : '<span class="soldtag">Sold</span>'}</div></figure>`).join(''));
   put('accolades', ACCOLADES.map((a) => `<article class="award">
       <header class="award-head"><span class="award-by">Awarded by</span><span class="award-from">${esc(a.from)}</span><h3>${esc(a.title)}</h3><p class="when">${esc(a.date)}</p></header>
@@ -57,7 +60,7 @@ function build() {
   put('svc', SERVICES.map((s) => `<div class="card tile"><div class="ic">${svg(s.icon)}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join(''));
   put('svc-short', SERVICES.map((s) => `<li><span class="ic sm">${svg(s.icon)}</span>${esc(s.title)}</li>`).join(''));
   put('soonlist', SOON.map((s) => `<div class="card tile soon"><span class="badge">Coming soon</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join(''));
-  put('vehicle', '<option value="">Choose a vehicle</option>' + FLEET.map((c) => `<option>${esc(c.name)}</option>`).join(''));
+  put('vehicle', '<option value="">Choose a vehicle</option>' + FLEET.filter((c) => c.available).map((c) => `<option value="${esc(carLabel(c))}">${esc(carLabel(c))}</option>`).join(''));
   put('paynum', esc(SITE.phone));
   const tel = 'tel:+' + SITE.phoneLink, wa = 'https://wa.me/' + SITE.phoneLink;
   put('callbtns', `<a class="btn" href="${tel}">Call ${esc(SITE.phone)}</a>${SITE.whatsapp ? `<a class="btn dark" href="${wa}" target="_blank" rel="noopener">WhatsApp us</a>` : ''}`);
@@ -75,7 +78,8 @@ function wire() {
   const t = isoDate(new Date());
   $('from').min = t; $('to').min = t;
   let car = ''; try { car = new URLSearchParams(location.search).get('car') || ''; } catch (e) { /* ignore */ }
-  if (car && FLEET.some((c) => c.name === car)) $('vehicle').value = car;
+  const pick = FLEET.filter((c) => c.available && (c.id === car || c.plate === car || c.name === car))[0];
+  if (pick) $('vehicle').value = carLabel(pick);
   $('from').addEventListener('change', () => { $('to').min = $('from').value || t; if ($('to').value && $('to').value < $('from').value) $('to').value = $('from').value; });
   let clientId = uid(), sending = false;
   $('bf').addEventListener('submit', async (e) => {

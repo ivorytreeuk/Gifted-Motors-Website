@@ -244,3 +244,9 @@ html.leaving .gocar .wh{animation:gospin .4s linear infinite}
 @keyframes gospin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#splash{animation-duration:.01s;animation-delay:.3s}body{animation:none}.splash-in,.splash-bar,.splash-tag{animation:none;opacity:1}.splash-bar{width:200px}}
 
+
+.plate{align-self:flex-start;background:#fff;border:2px solid var(--navy);color:var(--navy);font-weight:800;letter-spacing:1px;font-size:13px;padding:2px 9px;border-radius:6px}
+.car.off{opacity:.72}.car.off .ph img{filter:grayscale(.85)}
+.ph{position:relative}.offtag{position:absolute;left:10px;top:10px;background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.offhead{grid-column:1/-1;margin:26px 0 12px;font-size:20px}
+.btn.offbtn{background:#E8EEF7;color:var(--navy);border-color:#D3DCEB}
